@@ -82,8 +82,10 @@ public key could be public avaiable. So, if the server its vulnerable, changing 
 use the server public key, will result in a valid token.
 So assuming we have this header:
   - {'alg': 'RS256', 'typ': 'jwt'}
+
 And this payload:
   - {'user': 'john', 'role': 'user'}
+
 And that we have stored the server public key under /home/user/tmpfiles/key.pem, the following command
 will elevates us to admin:
 
