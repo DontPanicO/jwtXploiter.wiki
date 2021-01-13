@@ -11,7 +11,7 @@ JWTs can be signed using a password, use the --specify-key option to specify one
 
 ### Get Key From SSL Certs
 
-Sometimes JWTs are signed using the server ssl conncection private key. With the --auto-try option,
+Sometimes JWTs are signed using the server ssl connection private key. With the --auto-try option,
 passing the server domain as argument, the tool will grab the ssl server cert and will extract the
 public key from it.
 
@@ -24,7 +24,7 @@ key identifier, that result in the use of the kid header. The kid header can be 
 vulnerabilities; SQLi, Directory Traversal and Remote Code Execution. Use the option --inject-kid,
 and pass as argument the type of attack you want to run (sqli, dirtrv or rce). Last, you don't need
 to pass a key, since exploiting SQLi or Directory Traversal will force the key to be used. For RCE
-you don't need that the server validates the token, since the code is execute before.
+you don't need that the server validates the token, since the code is executed before.
 
   - jwtxpl \<token\> -a hs256 -p \<key\>:\<value\> --inject-kid sqli
   - jwtxpl \<token\> -a hs256 -p \<key\>:\<value\> --inject-kid dirtrv
