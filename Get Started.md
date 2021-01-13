@@ -11,7 +11,7 @@ if you does not provide any token.
 
 In order to decode a token (its header an its payload) use the -d/--decode option:
 
-  - jwtcrk \<token\> -d
+  - jwtxpl \<token\> -d
 
 This will return the header and the payload in json format.
 
@@ -45,7 +45,7 @@ Let's make some example:
 
 - In order to change our role to admin we have to run:
 
- - jwtcrk \<token\> -a hs256 -p role:admin -k /path/to/key
+ - jwtxpl \<token\> -a hs256 -p role:admin -k /path/to/key
 
 - This will return a token, signed with the key contained in /path/to/key and HS256 algorithm, with
   the following payload:
@@ -54,11 +54,11 @@ Let's make some example:
 
 - If we need to set a list of roles (admin and user):
 
-  - jwtcrk \<token\> -a hs256 -p role:admin,user -k /path/to/key
+  - jwtxpl \<token\> -a hs256 -p role:admin,user -k /path/to/key
 
 - Or if we need to set a list of roles, containing only admin as value:
 
-  - jwtcrk \<token\> -a hs256 -p role:admin, -k /path/to/key
+  - jwtxpl \<token\> -a hs256 -p role:admin, -k /path/to/key
 
 N.B. You can call -p/--payload as many times as you need.
 
@@ -69,7 +69,7 @@ The most basic attack you can run on a JWT is the None alg attack. This consists
 algorithm to None or none. Since the alg will be None, you don't need to pass a key.
 Use -p/--payload, to change claims in the token payload.
 
-- jwtcrk \<token\> -a None -p \<key\>:\<value\>
+- jwtxpl \<token\> -a None -p \<key\>:\<value\>
 
 This will return a token with no signature, if the server accept the token, it means that you can
 consider it vulnerable.
@@ -89,5 +89,5 @@ And this payload:
 And that we have stored the server public key under /home/user/tmpfiles/key.pem, the following command
 will elevates us to admin:
 
-  - jwtcrk \<token\> -a hs256 -p role:admin -k /home/user/tmpfiles/key.pem
+  - jwtxpl \<token\> -a hs256 -p role:admin -k /home/user/tmpfiles/key.pem
 
