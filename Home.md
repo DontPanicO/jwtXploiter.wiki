@@ -11,3 +11,4 @@ Open issues will be appreciated.
 
 - [[Installation|Installation]]
 - [[Get Started|Get Started]]
+- [[Common Usage|Common Usage]]
