@@ -107,3 +107,13 @@ directory traversal:
   - jwtcrk <token> -a rs256 -p key:value --jku-inbody
     https://application.com/thing/.well-known/../../any?foo=barHERE
 
+### The x5u Claim
+
+JWKS can also contains x509 certificates, specified in the x5c subclaim. Those JWKS files can
+be linked using the x5u claim. From the attacker prospective, using the jwtxpl, it does not
+change that much. You have --x5u-basic and --x5u-inbody options, that require the same syntax
+of the jku's ones. You can go deeper in the x5u claim reading online resources and looking at
+the jwtXploiter source code, in order to understand what it does.
+
+  - jwtxpl \<token\> -a rs256 --x5u-basic http://myurl.com
+  - jwtxpl \<token\> -a rs256 --x5u-inbody http://app.com/baz?foo=barHERE&any=thing
