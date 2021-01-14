@@ -12,3 +12,5 @@ Open issues will be appreciated.
 - [[Installation|Installation]]
 - [[Get Started|Get Started]]
 - [[Common Usage|Common Usage]]
+- [[JWKS|JWKS]]
+- [[Other Features|Other Features]]
