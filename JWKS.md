@@ -43,20 +43,20 @@ in order to make the jku pointing to our jwks file.
 
 Assuming that we are testing an application at 'http://app.com', that we can reach our
 server at 'http://myurl.com', and that we have already created the .well-known/ directory
-under the web root (you can creates wherever you want as long as is reachable via http),
+under the web root (you can create it wherever you want as long as is reachable via http),
 we found an open redirects on the server at 'http://app.com/foo?redirect=bar&any=thing'. In
 order to correctly exploit that, the tool must know 3 things:
 
-  - The url vulnerable to open redirect - Our url ('.well-known/jwks.json' is automatically
-  appended) - Which parameter of the query string is the vulnerable one
+  - The url vulnerable to open redirect
+  - Our url ('.well-known/jwks.json' is automatically appended)
+  - Which parameter of the query string is the vulnerable one
 
 The server vulnerable url, and our ones have to be simply passed as comma separated values
 while, to let the tool know where it have to inject, we use the 'HERE' keyword. We have to
 replace the value of the vulnerable parameter with this keyword, in our case redirect=bar
 will become redirect=HERE.  So we can run the command:
 
-  - jwtxpl \<token\> -a rs256 --jku-redirect
-  http://app.com/foo?redirect=HERE&any=thing,http://myurl.com
+  - jwtxpl \<token\> -a rs256 --jku-redirect http://app.com/foo?redirect=HERE&any=thing,http://myurl.com
 
 As for the previous attack, the tool will return a jwks.json file under the crafted/
 directory. You have to host this file at http://myurl.com/.well-known/jwks.json before
