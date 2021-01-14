@@ -1,0 +1,109 @@
+### The JWK Claim
+
+JWTs allow to include the key using the JWK claim. JWK is a json data structure that
+represents a cryptographic key. The jwtXploiter allows you to generate a JWK claim to insert
+in the token using the --generate-jwk option. In this case alg will be forced to be RS256,
+and a key pair will be generated. The private key will be used to sign the token while
+the public key will be inserted in the token header in a JWK format. If the server will
+trust the JWK, you will have completely control on the token.
+
+  - jwtxpl \<token\> -a rs256 -p <\key\>:\<value\> --generate-jwk
+
+### The jku Claim
+
+As we said before, when talking about the kid, developers may need to use more than one key
+in order to sign/verify tokens. With JWK this can be acheived with JWKS, a set of JWK stored
+into an array.  JWKS can be stored in files, and such files can be linked in the token
+header using the jku claim.  If the server will trust your url, you can serve your JWKS
+file and link it to the token specifign its url in the jku header. Using the --jku-basic
+option, you can pass your url to the jwtxpl. By default, the tool will append the string
+'/.well-known/jwks.json' to your url. This can be avoided but we will discuss it later. So
+you need to make a directory named .well-known/ on your server, in order to store the JWKS
+file returned by the tool. So, assuming that we have created the .well-known/ directory,
+under the webroot, and that our url is http://myurl.com, the command syntax will be:
+
+  - jwtxpl \<token\> -a rs256 -p \<key\>:\<value\> --jku-basic http://myurl.com
+
+N.B. In those examples, I'm always changing something in the token payload using the
+-p/--payload option. This is not necessary, in order to prove that the server is vulnerable.
+
+Launching this command will return a JWKS file named jwks.json under the crafted/
+directory. Move this file on your server, under the .well-known/ directory, before submitting
+the token. Remember to remove the jwks.json file in the crafted/ directory when you're done.
+
+### jku Header and Common Vulnerabilites
+
+Server trusting your url it's not so common, but it happen that the server trust urls
+that includes or starts with their domain. For example, assuming that our target domain
+is target.com, the server will trust the jku if it starts with 'http://target.com/'. In
+such cases, if we find open redirects or HTTP headers injections, we can tamper with them,
+in order to make the jku pointing to our jwks file.
+
+### jku and Open Redirects
+
+Assuming that we are testing an application at 'http://app.com', that we can reach our
+server at 'http://myurl.com', and that we have already created the .well-known/ directory
+under the web root (you can creates wherever you want as long as is reachable via http),
+we found an open redirects on the server at 'http://app.com/foo?redirect=bar&any=thing'. In
+order to correctly exploit that, the tool must know 3 things:
+
+  - The url vulnerable to open redirect - Our url ('.well-known/jwks.json' is automatically
+  appended) - Which parameter of the query string is the vulnerable one
+
+The server vulnerable url, and our ones have to be simply passed as comma separated values
+while, to let the tool know where it have to inject, we use the 'HERE' keyword. We have to
+replace the value of the vulnerable parameter with this keyword, in our case redirect=bar
+will become redirect=HERE.  So we can run the command:
+
+  - jwtxpl \<token\> -a rs256 --jku-redirect
+  http://app.com/foo?redirect=HERE&any=thing,http://myurl.com
+
+As for the previous attack, the tool will return a jwks.json file under the crafted/
+directory. You have to host this file at http://myurl.com/.well-known/jwks.json before
+submitting the token.
+
+### jku and HTTP Header Injection
+
+Case you find an HTTP header injection on the server you are testing, the attack is
+very similar to the previous one, but it does not require you to host any file, since it
+inject the JWKS in the response body. So, this time, you have not to pass your url to the
+tool, but only the target url vulnerable to the header injection.  This is done using the
+--jku-inbody option and, as --jku-redirect does, it requires the use of the HERE keyword.
+However, this time the HERE keyword has not to replace the value of the vulnerable parameter,
+but it have to be appended to it. Assuming that we are testing 'http://app.com' and that we
+find the url 'http://app.com/baz?foo=bar&any=thing' be vulnerable to HTTP header injection,
+via the 'foo' parameter, we will run the command:
+
+  - jwtxpl \<token\> -a rs256 --jku-inbody http://app.com/baz?foo=barHERE&any=thing
+
+This time you can immediately submit the generated token, since you have not to host any file.
+
+### Pay Attention To
+
+You need to keep in mind two things when you perform those attacks.
+First the fact that the HERE keyword must be placed in different ways, depending on
+the attack:
+
+  - In jku redirect attacks the keyword must replace the original value of the redirect
+    (redirect_uri, next or whatever) parameter, because the tool have to craft an url
+    redirecting to your server.
+
+  - In jku via HTTP header injection attacks, the keyword must be appended to the original
+    value that's vulnerable to HTTP header injection.
+    This is due, since we need to mantain the integrity of the url, we just want to add
+    values instead of replacing them.
+
+Then you must pay attention to the server url validation. In previous examples we assumed
+that the server was checking that the url specified in the jku header, comes from
+application.com, so we can just append whatever we want. In real life you could face
+situations where the server checks that the url comes from application.com/.well-known
+or any path pointing to the .well-known directory.  In this cases you should try to use
+directory traversal:
+
+  - Assuming that the server trust only urls that starts with
+    'https://application.com/thing/.well-known/', and we find an HTTP header injection at
+    'https://application.com/any?foo=bar' we will write the following command:
+
+  - jwtcrk <token> -a rs256 -p key:value --jku-inbody
+    https://application.com/thing/.well-known/../../any?foo=barHERE
+
