@@ -4,7 +4,7 @@
 
 ### Exit Code 1
 
-- Generic Error
+- Generic Errors
   - All errors not listed below
 
 ### Exit Code 2
