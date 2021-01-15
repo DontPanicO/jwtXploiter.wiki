@@ -3,3 +3,4 @@
 ### [Common Usage](https://github.com/DontPanico/jwtXploiter/wiki/Common-Usage)
 ### [JWKS](https://github.com/DontPanico/jwtXploiter/wiki/JWKS)
 ### [Other Features](https://github.com/DontPanico/jwtXploiter/wiki/Other-Features)
+### [Exit Codes](https://github.com/DontPanico/jwtXploiter/wiki/Exit-Codes)
