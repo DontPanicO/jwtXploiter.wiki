@@ -14,3 +14,4 @@ Open issues will be appreciated.
 - [[Common Usage|Common Usage]]
 - [[JWKS|JWKS]]
 - [[Other Features|Other Features]]
+- [[Exit Codes|Exit Codes]]
