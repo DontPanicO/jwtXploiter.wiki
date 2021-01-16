@@ -17,7 +17,7 @@ And the payload:
 If we want to delete the kid from the header, since we want to use a key we found, we
 will run:
 
-  - jwtcrk <token> -a hs256 -p user:admin --remove-from header:kid --key /path/to/key
+  - jwtxpl \<token\> -a hs256 -p user:admin --remove-from header:kid --key /path/to/key
 
 Note that there are no restrictions to what you can remove from the token, as long as
 this exists in the token. This means that you could break your own attack. For example
@@ -47,7 +47,7 @@ And the payload:
 If we want to add the jku header, to try a jku header attack, we will run the following
 command:
 
-  - jwtcrk <token> -a rs256 -p user:admin --add-into header:jku --jku-basic <yourURL>
+  - jwtxpl \<token\> -a rs256 -p user:admin --add-into header:jku --jku-basic <yourURL>
 
 As said before, be sure to insert only keys that you are going to use, since if we run the
 previous command, without the --jku-basic option, it will result in the following header:
@@ -78,7 +78,7 @@ we should pass an url like this:
 
 So we will run the command:
 
-  - jwtcrk <token> -a rs256 -p foo:bar --jku-basic http://application.com@mydomain.com/.well-known/jwks.json --manual
+  - jwtxpl \<token\> -a rs256 -p foo:bar --jku-basic http://application.com@mydomain.com/.well-known/jwks.json --manual
 
 Note that '/.well-known/jwks.json' has been manually appended in the command since
 when --manual is present, the tool won't automatically append it.
@@ -99,25 +99,24 @@ Let's do an example. Assume that we have this payload:
 
   - {'user': 'admin1', 'role': 'admin', 'cando': {'users': ['r', 'w'], 'admins': ['r']}}
 
-Where 'r' stand for read and 'w' stands for write. We want to tamper the token and give
+Where 'r' stand for read and 'w' stands for write. We want to tamper with the token and give
 our user 'w' permission even on admins. First we have to find the "key path" to the value
 we want to access. With key path, we means the set of keys we need to access the item, in
 the rigth order.  In this case, we want to access the item related to the key 'admins',
-that is a subclaims of 'cando'. So the key pathwill be: first cando, then admins. We have
+that is a subclaim of 'cando'. So the key path will be: first cando, then admins. We have
 to pass those keys to the tool separated by ',' (cando,admins). Then we have to understand
-if we want to assign a single value or a list of ones. Notes that, even if the value of the
-related item is already a list (as in this case is), it will be overriden. So, since values
-are stored in a list we need to pass a list of values and we do this passing those values
-(r and w) to --complex-payload separated with a comma. So, finally, assume that the server
-is not verifying the signature, the command will be:
+if we want to issue a single value or a list of ones. Notes that, even if the value of the
+related item is already a list (as in this case is), it will be overriden. So, since we want
+to pass a list, we have to pass its values as comma separated ones. Finally, the command
+will be:
 
-  - jwtcrk <token> -alg hs256 --complex-payload cando,admins:r,w --unverified
+  - jwtxpl \<token\> -alg hs256 --complex-payload cando,admins:r,w -k /path/to/key
 
 Notes that if you want to give only write permission, since values are stored in lists,
 you have to pass the single value as a list anyway.
 To do that just pass the value and append a comma to it:
 
-  - jwtcrk <token> --alg hs256 --complex-payload cando,admins:w, --unverified
+  - jwtxpl \<token\> --alg hs256 --complex-payload cando,admins:w, -k /path/to/key
 
 Doing that, the tool will know that your value is a list, even if you passed only one.
 
@@ -128,7 +127,13 @@ you can pass. For example if the payload would be:
 
 You should write:
 
-  - jwtcrk <token> --alg hs256 --complex-payload actions,cando,admins:r,w --unverified
+  - jwtxpl \<token\> --alg hs256 --complex-payload actions,cando,admins:r,w -k /path/to/key
+
+Or, since lists are also indexable:
+
+  - jwtxpl \<token\> --alg hs256 --complex-payload actions,cando,admins,0:w -k /path/to/key
+
+This last command will override the value with index 0 of the list corresponding to the key admins.
 
 And the payload will be changed succsessfully. This options is quite complicated, but it
 lets you canghe anything.

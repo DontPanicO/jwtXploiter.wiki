@@ -15,7 +15,7 @@ As we said before, when talking about the kid, developers may need to use more t
 in order to sign/verify tokens. With JWK this can be acheived with JWKS, a set of JWK stored
 into an array.  JWKS can be stored in files, and such files can be linked in the token
 header using the jku claim.  If the server will trust your url, you can serve your JWKS
-file and link it to the token specifign its url in the jku header. Using the --jku-basic
+file and link it to the token specifying its url in the jku header. Using the --jku-basic
 option, you can pass your url to the jwtxpl. By default, the tool will append the string
 '/.well-known/jwks.json' to your url. This can be avoided but we will discuss it later. So
 you need to make a directory named .well-known/ on your server, in order to store the JWKS
@@ -33,8 +33,8 @@ the token. Remember to remove the jwks.json file in the crafted/ directory when 
 
 ### jku Header and Common Vulnerabilites
 
-Server trusting your url it's not so common, but it happen that the server trust urls
-that includes or starts with their domain. For example, assuming that our target domain
+Server trusting your url it's not so common, but it happen that the server trusts urls
+that include or start with their domain. For example, assuming that our target domain
 is target.com, the server will trust the jku if it starts with 'http://target.com/'. In
 such cases, if we find open redirects or HTTP headers injections, we can tamper with them,
 in order to make the jku pointing to our jwks file.
@@ -70,7 +70,7 @@ inject the JWKS in the response body. So, this time, you have not to pass your u
 tool, but only the target url vulnerable to the header injection.  This is done using the
 --jku-inbody option and, as --jku-redirect does, it requires the use of the HERE keyword.
 However, this time the HERE keyword has not to replace the value of the vulnerable parameter,
-but it have to be appended to it. Assuming that we are testing 'http://app.com' and that we
+but it has to be appended to it. Assuming that we are testing 'http://app.com' and that we
 find the url 'http://app.com/baz?foo=bar&any=thing' be vulnerable to HTTP header injection,
 via the 'foo' parameter, we will run the command:
 
@@ -85,7 +85,7 @@ First the fact that the HERE keyword must be placed in different ways, depending
 the attack:
 
   - In jku redirect attacks the keyword must replace the original value of the redirect
-    (redirect_uri, next or whatever) parameter, because the tool have to craft an url
+    (redirect_uri, next or whatever) parameter, because the tool has to craft an url
     redirecting to your server.
 
   - In jku via HTTP header injection attacks, the keyword must be appended to the original
@@ -97,7 +97,7 @@ Then you must pay attention to the server url validation. In previous examples w
 that the server was checking that the url specified in the jku header, comes from
 application.com, so we can just append whatever we want. In real life you could face
 situations where the server checks that the url comes from application.com/.well-known
-or any path pointing to the .well-known directory.  In this cases you should try to use
+or any path pointing to the .well-known directory. In such cases you should try to use
 directory traversal:
 
   - Assuming that the server trust only urls that starts with
