@@ -19,7 +19,7 @@ This will return the header and the payload in json format.
 
 Specify the algorithm using -a/--alg option. Valids algs are:
 
-  - None, none, hs256, rs256
+  - None, none, hs256, hs384, hs512, rs256, rs384, rs512
 
 Notes that alg is always required except when you are decoding the token. So, even if you want to
 keep the original algorithm, you have to specify it via -a/--alg
@@ -32,7 +32,7 @@ Using the -k/--key option you can pass the path to the key file.
 ### Basic Payload Changes
 
 After a token has been decoded, usually, the first thing you want to do is change payload claims.
-The option that do this is -p/--payload, that accept as argument a key:value pair.
+The option that do this is -p/--payload, that accepts as argument a key:value pair.
 The key is the key of the claim you want to change, while the value is the new value you want to
 privde to this claim. In order to access subclaims, you need to use another option, we will see this
 later. If the value you want to issue to a claim is a list of values, pass those values as comma
@@ -71,7 +71,7 @@ Use -p/--payload, to change claims in the token payload.
 
 - jwtxpl \<token\> -a None -p \<key\>:\<value\>
 
-This will return a token with no signature, if the server accept the token, it means that you can
+This will return a token with no signature, if the server accepts the token, it means that you can
 consider it vulnerable.
 
 ### Key Confusion Attack

@@ -17,7 +17,7 @@
 
 ### Windows Users
 
-jwtXploiter is instended to run on linux machines, tests has been performed on debian and centOS. Since I have
+jwtXploiter is intended to run on linux machines, tests has been performed on debian and centOS. Since I have
 no knowledge of windows operative system, the script has no windows "support". Anyway collaboration to debug
 the script on windows systems are welcome.
 
