@@ -15,7 +15,7 @@
 ### Exit Code 3
 
 - Invalid Token
-  - Invalid format, Invalid base64 encodig, etc...
+  - Invalid format, Invalid base64 encoding, etc...
 
 ### Exit Code 4
 
