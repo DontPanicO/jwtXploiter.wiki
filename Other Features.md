@@ -91,7 +91,7 @@ to the -p one, formed by key:value pairs where the key is the key of the item yo
 access, and the value is the new value you want to provide to it. Anyway, in this case, we
 need more than one key in order to access the item, since it's not at the "first level".
 Not only that, but you may need to provide a list of values and not just one string. To do
-that you have to provide a set of keys, separated by a '#', as the key of the key:value pair
+that you have to provide a set of keys, separated by a commas, as the key of the key:value pair
 and, a single value, if you need to provide a single one, or a set of values, comma separated,
 if you want the tool insert a list.
 
@@ -104,31 +104,31 @@ our user 'w' permission even on admins. First we have to find the "key path" to 
 we want to access. With key path, we means the set of keys we need to access the item, in
 the rigth order.  In this case, we want to access the item related to the key 'admins',
 that is a subclaims of 'cando'. So the key pathwill be: first cando, then admins. We have
-to pass those keys to the tool separated by '#' (cando#admins). Then we have to understand
+to pass those keys to the tool separated by ',' (cando,admins). Then we have to understand
 if we want to assign a single value or a list of ones. Notes that, even if the value of the
 related item is already a list (as in this case is), it will be overriden. So, since values
 are stored in a list we need to pass a list of values and we do this passing those values
 (r and w) to --complex-payload separated with a comma. So, finally, assume that the server
 is not verifying the signature, the command will be:
 
-  - jwtcrk <token> -alg hs256 --complex-payload cando#admins:r,w --unverified
+  - jwtcrk <token> -alg hs256 --complex-payload cando,admins:r,w --unverified
 
 Notes that if you want to give only write permission, since values are stored in lists,
 you have to pass the single value as a list anyway.
 To do that just pass the value and append a comma to it:
 
-  - jwtcrk <token> --alg hs256 --complex-payload cando#admins:w, --unverified
+  - jwtcrk <token> --alg hs256 --complex-payload cando,admins:w, --unverified
 
 Doing that, the tool will know that your value is a list, even if you passed only one.
 
-Another important thing to know, is that there is no limitation to the amount of keys
+Another important thing to know, is that there is no limitations to the amount of keys
 you can pass. For example if the payload would be:
 
   - {'user': 'admin1', 'role': 'admin', 'actions': {'cando': {'users': ['r', 'w'], 'admins': ['r']}}}
 
 You should write:
 
-  - jwtcrk <token> --alg hs256 --complex-payload actions#cando#admins#r,w --unverified
+  - jwtcrk <token> --alg hs256 --complex-payload actions,cando,admins:r,w --unverified
 
 And the payload will be changed succsessfully. This options is quite complicated, but it
 lets you canghe anything.
