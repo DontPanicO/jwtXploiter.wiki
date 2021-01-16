@@ -90,4 +90,3 @@ And that we have stored the server public key under /home/user/tmpfiles/key.pem,
 will elevates us to admin:
 
   - jwtxpl \<token\> -a hs256 -p role:admin -k /home/user/tmpfiles/key.pem
-

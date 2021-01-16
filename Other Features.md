@@ -47,7 +47,7 @@ And the payload:
 If we want to add the jku header, to try a jku header attack, we will run the following
 command:
 
-  - jwtxpl \<token\> -a rs256 -p user:admin --add-into header:jku --jku-basic <yourURL>
+  - jwtxpl \<token\> -a rs256 -p user:admin --add-into header:jku --jku-basic \<yourURL\>
 
 As said before, be sure to insert only keys that you are going to use, since if we run the
 previous command, without the --jku-basic option, it will result in the following header:
