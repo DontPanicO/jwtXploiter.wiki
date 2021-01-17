@@ -19,7 +19,9 @@ This will return the header and the payload in json format.
 
 Specify the algorithm using -a/--alg option. Valids algs are:
 
-  - None, none, hs256, hs384, hs512, rs256, rs384, rs512
+  - None, none, hs256, hs384, hs512, rs256, rs384, rs512, ps256, ps384, ps512
+
+Support for es256, es384, es512, it's near to be implemented.
 
 Notes that alg is always required except when you are decoding the token. So, even if you want to
 keep the original algorithm, you have to specify it via -a/--alg

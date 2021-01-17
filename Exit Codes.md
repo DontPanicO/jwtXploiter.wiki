@@ -10,7 +10,8 @@
 ### Exit Code 2
 
 - Command Line Arguments Create Conflicts
-  - Two or more arguments that can not work together have been passed
+  - Two or more arguments that can not work together have been passed,
+    or have values that generates errors
 
 ### Exit Code 3
 
