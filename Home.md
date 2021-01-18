@@ -15,3 +15,4 @@ Open issues will be appreciated.
 - [[JWKS|JWKS]]
 - [[Other Features|Other Features]]
 - [[Exit Codes|Exit Codes]]
+- [[JWA|JSON Web Algorithms]]
