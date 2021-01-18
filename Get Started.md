@@ -24,7 +24,10 @@ Specify the algorithm using -a/--alg option. Valids algs are:
 Support for es256, es384, es512, it's near to be implemented.
 
 Notes that alg is always required except when you are decoding the token. So, even if you want to
-keep the original algorithm, you have to specify it via -a/--alg
+keep the original algorithm, you have to specify it via -a/--alg.
+
+Algorithms are defined by the Json Web Algortihms standard (JWA, RFC 7518), you can find more
+information about them in the [[JWA|JWA]] paragraph of this wiki.
 
 ### Pass a Key
 
