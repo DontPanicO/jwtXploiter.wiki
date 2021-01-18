@@ -27,7 +27,7 @@ Notes that alg is always required except when you are decoding the token. So, ev
 keep the original algorithm, you have to specify it via -a/--alg.
 
 Algorithms are defined by the Json Web Algortihms standard (JWA, RFC 7518), you can find more
-information about them in the [[JWA|JWA]] paragraph of this wiki.
+information about them in the [[JWA|Json Web Algorithms]] paragraph of this wiki.
 
 ### Pass a Key
 
