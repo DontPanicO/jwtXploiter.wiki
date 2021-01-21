@@ -19,14 +19,16 @@ This will return the header and the payload in json format.
 
 Specify the algorithm using -a/--alg option. Valids algs are:
 
-  - None, none, hs256, hs384, hs512, rs256, rs384, rs512, ps256, ps384, ps512
+  - None, none
+  - hs256, hs384, hs512
+  - rs256, rs384, rs512
+  - ps256, ps384, ps512
+  - es256, es384, es512
 
-Support for es256, es384, es512, it's near to be implemented.
+Notes that alg is always required except when you are decoding the token. So, in other cases,
+even if you want to keep the original algorithm, you have to specify it via -a/--alg.
 
-Notes that alg is always required except when you are decoding the token. So, even if you want to
-keep the original algorithm, you have to specify it via -a/--alg.
-
-Algorithms are defined by the Json Web Algortihms standard (JWA, RFC 7518), you can find more
+Algorithms are defined by the JSON Web Algortihms standard (JWA, RFC 7518), you can find more
 information about them in the [[JWA|JSON Web Algorithms]] paragraph of this wiki.
 
 ### Pass a Key
@@ -37,7 +39,7 @@ Using the -k/--key option you can pass the path to the key file.
 ### Basic Payload Changes
 
 After a token has been decoded, usually, the first thing you want to do is change payload claims.
-The option that do this is -p/--payload, that accepts as argument a key:value pair.
+The option that does this is -p/--payload, that accepts as argument a key:value pair.
 The key is the key of the claim you want to change, while the value is the new value you want to
 privde to this claim. In order to access subclaims, you need to use another option, we will see this
 later. If the value you want to issue to a claim is a list of values, pass those values as comma
@@ -61,9 +63,17 @@ Let's make some example:
 
   - jwtxpl \<token\> -a hs256 -p role:admin,user -k /path/to/key
 
+- Will return a token with the payload:
+
+  - {'user': 'john', 'role': ['admin', 'user']}
+
 - Or if we need to set a list of roles, containing only admin as value:
 
   - jwtxpl \<token\> -a hs256 -p role:admin, -k /path/to/key
+
+- That return:
+
+  - {'user': 'john', 'role': ['admin']}
 
 N.B. You can call -p/--payload as many times as you need.
 
