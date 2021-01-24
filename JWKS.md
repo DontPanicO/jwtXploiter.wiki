@@ -22,10 +22,12 @@ you need to make a directory named .well-known/ on your server, in order to stor
 file returned by the tool. So, assuming that we have created the .well-known/ directory,
 under the webroot, and that our url is http://myurl.com, the command syntax will be:
 
-  - jwtxpl \<token\> -a rs256 -p \<key\>:\<value\> --jku-basic http://myurl.com
+  - jwtxpl \<token\> -a rs256 -p \<key\>:\<value\> --jku-basic http://myurl.com -k /path/to/private.pem
 
 N.B. In those examples, I'm always changing something in the token payload using the
 -p/--payload option. This is not necessary, in order to prove that the server is vulnerable.
+Also, I'm passing a private key with -k/--key, that has to be considered a good pratice, but
+it's not mandatory anyway, since the tool generates new pairs when no key has been passed.
 
 Launching this command will return a JWKS file named jwks.json under the crafted/
 directory. Move this file on your server, under the .well-known/ directory, before submitting
@@ -56,7 +58,7 @@ while, to let the tool know where it have to inject, we use the 'HERE' keyword. 
 replace the value of the vulnerable parameter with this keyword, in our case redirect=bar
 will become redirect=HERE.  So we can run the command:
 
-  - jwtxpl \<token\> -a rs256 --jku-redirect http://app.com/foo?redirect=HERE&any=thing,http://myurl.com
+  - jwtxpl \<token\> -a rs256 --jku-redirect http://app.com/foo?redirect=HERE&any=thing,http://myurl.com -k /path/to/private.pem
 
 As for the previous attack, the tool will return a jwks.json file under the crafted/
 directory. You have to host this file at http://myurl.com/.well-known/jwks.json before
@@ -74,7 +76,7 @@ but it has to be appended to it. Assuming that we are testing 'http://app.com' a
 find the url 'http://app.com/baz?foo=bar&any=thing' be vulnerable to HTTP header injection,
 via the 'foo' parameter, we will run the command:
 
-  - jwtxpl \<token\> -a rs256 --jku-inbody http://app.com/baz?foo=barHERE&any=thing
+  - jwtxpl \<token\> -a rs256 --jku-inbody http://app.com/baz?foo=barHERE&any=thing -k /path/to/private.pem
 
 This time you can immediately submit the generated token, since you have not to host any file.
 
@@ -104,8 +106,7 @@ directory traversal:
     'https://application.com/thing/.well-known/', and we find an HTTP header injection at
     'https://application.com/any?foo=bar' we will write the following command:
 
-  - jwtcrk <token> -a rs256 -p key:value --jku-inbody
-    https://application.com/thing/.well-known/../../any?foo=barHERE
+  - jwtxpl <token> -a rs256 -p key:value --jku-inbody https://application.com/thing/.well-known/../../any?foo=barHERE
 
 ### The x5u Claim
 
@@ -117,3 +118,6 @@ the jwtXploiter source code, in order to understand what it does.
 
   - jwtxpl \<token\> -a rs256 --x5u-basic http://myurl.com
   - jwtxpl \<token\> -a rs256 --x5u-inbody http://app.com/baz?foo=barHERE&any=thing
+
+N.B. At the time of writing, x5u attacks will generates new keys when requests the cert.
+The use of existing keys for sign certificate requests will be implemented soon.
