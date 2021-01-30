@@ -137,3 +137,19 @@ This last command will override the value with index 0 of the list corresponding
 
 And the payload will be changed succsessfully. This options is quite complicated, but it
 lets you canghe anything.
+
+### Handling Data Types in Payload Changes
+The way the tool handle equivocal data types is explained in [[Get Started|Get Started]].
+I remaind you there, if you didn't read it yet.
+With equivocal data types we mean numeric strings that the tool can not determine if they
+have to be converted to integers, or just remain strings. By default the tool will convert
+them to integers, except if they are preceded by a "%" (read [[Get Started|Get Started]] for more detailed
+information). So, assume we have the payload:
+
+  - {'user': 'admin1', 'role': 'admin', 'actions': {'cando': {'users': ['0', '1'], 'admins': ['0']}}}
+
+where '0' stands for read and '1' stands for write. You can notice that zeros and ones are
+strings. So in order to preserve the original data type, we need to tell the tool to not
+convert them to integers (preceding them with "%"). So the command will be:
+
+  - jwtxpl \<token\> -a hs256 --complex-payload actions,cando,admins:%0,%1 -k /path/to/key

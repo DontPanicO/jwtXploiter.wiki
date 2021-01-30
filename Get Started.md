@@ -78,6 +78,42 @@ Let's make some example:
 
 N.B. You can call -p/--payload as many times as you need.
 
+### Handling Data Types in Payload Changes
+By default, the tool, is always trying to convert values to integers. Obviously, it can't do
+it with normal strings such as 'admin' or 'hello', but when you pass a value like '1', it will
+be converted to an integer. Let's do an example:
+
+- With the following payload:
+
+  - {'user': 'john', 'isadmin': '0'}
+
+- Running the command:
+
+  - jwtxpl \<token\> -a hs256 -p isadmin:1 -k /path/to/key
+
+- Will return a token with the payload:
+
+  - {'user': 'john', 'isadmin': 1}
+
+As you can see the 1 is converted to integer, but in this case, the generated token is invalid, since
+the original data type was a string. In order to avoid that we put a jolly character "%", in front of
+the numeric string we want to pass. For example, in the previous case, to get the rigth value for the
+'isadmin' claim, the command should have been:
+
+  - jwtxpl \<token\> -a hs256 -p isadmin:%1 -k /path/to/key
+
+Doing that, the tool recognize you don't want to convert the numeric string to an integer. It does not
+changes when passing lists of values, for example, if we want to issue a list of values ('0' and '1')
+to the 'isadmin' claim, we just have to separate values with comma and, in order to not convert values
+in integers, put a "%" in front of every single value (as soon as we want to do that).
+
+  - jwtxpl \<token\> -a hs256 -p isadmin:%0,%1 -k /path/to/key
+
+Or if we want the '0' to be a string and the '1' to be an integer:
+
+  - jwtxpl \<token\> -a hs256 -p isadmin:%0,1
+
+I know that it may confuse, but this way we can avoid all conflict situations.
 
 ### None alg Attack
 
