@@ -29,9 +29,9 @@ N.B. In those examples, I'm always changing something in the token payload using
 Also, I'm passing a private key with -k/--key, that has to be considered a good pratice, but
 it's not mandatory anyway, since the tool generates new pairs when no key has been passed.
 
-Launching this command will return a JWKS file named jwks.json under the crafted/
-directory. Move this file on your server, under the .well-known/ directory, before submitting
-the token. Remember to remove the jwks.json file in the crafted/ directory when you're done.
+Launching this command will return a JWKS file named jwks.json, in the current directory.
+Move this file on your server, under the .well-known/ directory, before submitting the token.
+Remember to remove the jwks.json file when you're done.
 
 ### jku Header and Common Vulnerabilites
 
@@ -60,7 +60,7 @@ will become redirect=HERE.  So we can run the command:
 
   - jwtxpl \<token\> -a rs256 --jku-redirect http://app.com/foo?redirect=HERE&any=thing,http://myurl.com -k /path/to/private.pem
 
-As for the previous attack, the tool will return a jwks.json file under the crafted/
+As for the previous attack, the tool will return a jwks.json file in the current working
 directory. You have to host this file at http://myurl.com/.well-known/jwks.json before
 submitting the token.
 

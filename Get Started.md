@@ -1,6 +1,7 @@
+### If you cloned the repository
 Run ./install.sh to install the script is not required in order to let the tool work, since
 you can just run python3 jwt-crack.py \<token\> [OPTIONS]. Anyway, writing this wiki, I assume
-that has been done.
+that has been done, since normal usage is jwtxpl \<token\> [OPTIONS].
 
 ### Retrieve a Token
 
