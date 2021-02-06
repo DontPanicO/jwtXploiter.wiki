@@ -12,8 +12,9 @@ if you does not provide any token.
 
 In order to decode a token (its header an its payload) use the -d/--decode option:
 
-  - jwtxpl \<token\> -d
-
+  ```console
+  jwtxpl <token> -d
+  ```
 This will return the header and the payload in json format.
 
 ### Specify an Algorithm
@@ -42,8 +43,8 @@ Using the -k/--key option you can pass the path to the key file.
 After a token has been decoded, usually, the first thing you want to do is change payload claims.
 The option that does this is -p/--payload, that accepts as argument a key:value pair.
 The key is the key of the claim you want to change, while the value is the new value you want to
-privde to this claim. In order to access subclaims, you need to use another option, we will see this
-later. If the value you want to issue to a claim is a list of values, pass those values as comma
+privde to this claim. This option also offer access to subclaims, we will see this
+in [[Other Features|Other Feauters]]. If the value you want to issue to a claim is a list of values, pass those values as comma
 separated ones. Even if the list has to contain only one value, append the comma to this value.
 Let's make some example:
 
@@ -53,8 +54,9 @@ Let's make some example:
 
 - In order to change our role to admin we have to run:
 
- - jwtxpl \<token\> -a hs256 -p role:admin -k /path/to/key
-
+  ```console
+  jwtxpl <token> -a hs256 -p role:admin -k /path/to/key
+  ```
 - This will return a token, signed with the key contained in /path/to/key and HS256 algorithm, with
   the following payload:
 
@@ -62,7 +64,9 @@ Let's make some example:
 
 - If we need to set a list of roles (admin and user):
 
-  - jwtxpl \<token\> -a hs256 -p role:admin,user -k /path/to/key
+  ```console
+  jwtxpl <token> -a hs256 -p role:admin,user -k /path/to/key
+  ```
 
 - Will return a token with the payload:
 
@@ -70,7 +74,9 @@ Let's make some example:
 
 - Or if we need to set a list of roles, containing only admin as value:
 
-  - jwtxpl \<token\> -a hs256 -p role:admin, -k /path/to/key
+  ```console
+  jwtxpl <token> -a hs256 -p role:admin, -k /path/to/key
+  ```
 
 - That return:
 
@@ -89,7 +95,9 @@ be converted to an integer. Let's do an example:
 
 - Running the command:
 
-  - jwtxpl \<token\> -a hs256 -p isadmin:1 -k /path/to/key
+  ```console
+  jwtxpl <token> -a hs256 -p isadmin:1 -k /path/to/key
+  ```
 
 - Will return a token with the payload:
 
@@ -100,18 +108,23 @@ the original data type was a string. In order to avoid that we put a jolly chara
 the numeric string we want to pass. For example, in the previous case, to get the rigth value for the
 'isadmin' claim, the command should have been:
 
-  - jwtxpl \<token\> -a hs256 -p isadmin:%1 -k /path/to/key
-
+  ```console
+  jwtxpl <token> -a hs256 -p isadmin:%1 -k /path/to/key
+  ```
 Doing that, the tool recognize you don't want to convert the numeric string to an integer. It does not
 changes when passing lists of values, for example, if we want to issue a list of values ('0' and '1')
 to the 'isadmin' claim, we just have to separate values with comma and, in order to not convert values
 in integers, put a "%" in front of every single value (as soon as we want to do that).
 
-  - jwtxpl \<token\> -a hs256 -p isadmin:%0,%1 -k /path/to/key
+  ```console
+  jwtxpl <token> -a hs256 -p isadmin:%0,%1 -k /path/to/key
+  ```
 
 Or if we want the '0' to be a string and the '1' to be an integer:
 
-  - jwtxpl \<token\> -a hs256 -p isadmin:%0,1
+  ```console
+  jwtxpl <token> -a hs256 -p isadmin:%0,1
+  ```
 
 I know that it may confuse, but this way we can avoid all conflict situations.
 
@@ -121,7 +134,9 @@ The most basic attack you can run on a JWT is the None alg attack. This consists
 algorithm to None or none. Since the alg will be None, you don't need to pass a key.
 Use -p/--payload, to change claims in the token payload.
 
-- jwtxpl \<token\> -a None -p \<key\>:\<value\>
+```console
+jwtxpl <token> -a None -p <key>:<value>
+```
 
 This will return a token with no signature, if the server accepts the token, it means that you can
 consider it vulnerable.
@@ -141,4 +156,6 @@ And this payload:
 And that we have stored the server public key under /home/user/tmpfiles/key.pem, the following command
 will elevates us to admin:
 
-  - jwtxpl \<token\> -a hs256 -p role:admin -k /home/user/tmpfiles/key.pem
+  ```console
+  jwtxpl <token> -a hs256 -p role:admin -k /home/user/tmpfiles/key.pem
+  ```

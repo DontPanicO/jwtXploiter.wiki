@@ -8,14 +8,14 @@ N.B. A deb package is going to be released soon. Stay tuned for updates
 
   ```console
   wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
-  sudo rpm --install jwtxploiter-1.0-1.noarch.rpm
+  sudo rpm --install jwtxploiter-1.1-1.noarch.rpm
   ```
 
 ### Install with dpkg
 
   ```console
   wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
-  sudo dpkg --install jwtxploiter_1.0-1_all.deb
+  sudo dpkg --install jwtxploiter_1.1-1_all.deb
   ```
 ### With pip
 
@@ -25,13 +25,12 @@ N.B. A deb package is going to be released soon. Stay tuned for updates
 ### Clone the repo
 THIS OPTION SHOULD BE AVOIDED IF YOU ARE NOT A CONTRIBUTOR!
 
-- Clone:
-  - git clone https://github.com/DontPanicO/jwtXploiter.git
-
-- Run the installation script:
-  - ./install.sh      (Install the script only for you user in $HOME/.local/bin)
-  - ./install.sh all  (Install the script for all users in /usr/local/bin , requires root.)
-
+  ```console
+  git clone https://github.com/DontPanicO/jwtXploiter.git
+  ./install.sh 
+  #or
+  ./install.sh all
+  ```
 Installation may miss requirements.txt step. After install.sh has run, check that.
 
 ### Windows Users
