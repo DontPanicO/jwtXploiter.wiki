@@ -6,17 +6,22 @@ N.B. A deb package is going to be released soon. Stay tuned for updates
 
 ### Install with rpm
 
-- Download the rpm package:
-  - wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
-
-- Install the package:
-  - sudo rpm --install jwtxploiter-1.0-1.noarch.rpm
+  ```console
+  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
+  sudo rpm --install jwtxploiter-1.0-1.noarch.rpm
+  ```
 
 ### Install with dpkg
 
-DEBIAN PACKAGE WILL BE RELEASED SOON.
-IT WILL BE HOSTED ON THE SAME LOCATION OF THE RPM ONE.
+  ```console
+  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
+  sudo dpkg --install jwtxploiter_1.0-1_all.deb
+  ```
+### With pip
 
+  ```console
+  sudo pip install jwtxploiter
+  ```
 ### Clone the repo
 THIS OPTION SHOULD BE AVOIDED IF YOU ARE NOT A CONTRIBUTOR!
 
