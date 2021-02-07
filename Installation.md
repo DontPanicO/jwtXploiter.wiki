@@ -7,14 +7,14 @@ N.B. A deb package is going to be released soon. Stay tuned for updates
 ### Install with rpm
 
   ```console
-  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
+  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.1-1.noarch.rpm
   sudo rpm --install jwtxploiter-1.1-1.noarch.rpm
   ```
 
 ### Install with dpkg
 
   ```console
-  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.0-1.noarch.rpm
+  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.1-1.noarch.rpm
   sudo dpkg --install jwtxploiter_1.1-1_all.deb
   ```
 ### With pip
