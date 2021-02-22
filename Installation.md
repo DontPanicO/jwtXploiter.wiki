@@ -1,21 +1,20 @@
 ### Introduction
 Cloning the repository using git should be done only for developements purposes.
-For everything else than contirbutions, you should download the release source code,
-or the rpm package provided below.
-N.B. A deb package is going to be released soon. Stay tuned for updates
+For everything else than contirbutions, you should install using the packages
+listed below.
 
 ### Install with rpm
 
   ```console
-  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.1-1.noarch.rpm
-  sudo rpm --install jwtxploiter-1.1-1.noarch.rpm
+  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.2-1.noarch.rpm
+  sudo rpm --install jwtxploiter-1.2-1.noarch.rpm
   ```
 
 ### Install with dpkg
 
   ```console
-  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.1-1.noarch.rpm
-  sudo dpkg --install jwtxploiter_1.1-1_all.deb
+  wget http://andreatedeschi.uno/jwtxploiter/jwtxploiter-1.2-1.noarch.rpm
+  sudo dpkg --install jwtxploiter_1.2-1_all.deb
   ```
 ### With pip
 
