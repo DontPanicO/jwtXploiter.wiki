@@ -142,7 +142,7 @@ jwtxpl <token> -a None -p <key>:<value>
 This will return a token with no signature, if the server accepts the token, it means that you can
 consider it vulnerable.
 
-### Key Confusion Attack
+### Algorithm Confusion Attack
 
 This attack consists in change the algorithm from an asymmetric one (like RS256), to a symmetric one
 (like HS256). Since RS256 uses a private key to sign the token, and a public key to verify it, the

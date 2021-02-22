@@ -5,10 +5,27 @@ you of what is going on)
 
 ### Specify a Password
 
-JWTs can be signed using a password, use the --specify-key option to specify one:
+JWTs can be signed using a password with HS* algorithms, use the --specify-key option to specify one:
 
   ```console
   jwtxpl <token> -a hs256 -p <key>:<value> --specify-key <yourpassword>
+  ```
+
+### Blank Password
+
+In order to set the password as blank, use -b/--blank
+
+  ```console
+  jwtxpl <token> -a hs256 -p <key>:<value> --blank
+  ```
+
+### Null Signature
+
+It happens that providing no signature, result in a token be trusted by the server.
+In order to acheive this you can use -n/--null-signature. It can be used with all supported algorithms.
+
+  ```console
+  jwtxpl <token> -a hs256 -p <key>:<value> -n
   ```
 
 ### Get Key From SSL Certs
