@@ -55,7 +55,7 @@ don't need that the server validates the token, since the code is executed befor
 
 ### Use Custom RCE Payload
 
-Default payload for RCE is a basic sleep, that it's enough to verify if the server has validated the
+Default payload for RCE is a basic sleep, that's enough to verify if the server has validated the
 token. If you need to run another payload to confirm the RCE, pass the system command you want to run
 to the option --exec-via-kid.
 
