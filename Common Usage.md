@@ -20,6 +20,7 @@ In order to set the password as blank, use -b/--blank
   ```
 
 ### Null Signature
+- (New in version 1.2)
 
 It happens that providing no signature, result in a token be trusted by the server.
 In order to acheive this you can use -n/--null-signature. It can be used with all supported algorithms.
