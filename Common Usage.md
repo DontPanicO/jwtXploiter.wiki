@@ -82,10 +82,7 @@ If you have a public key file, in pem fromat, you can use it to verify the token
 for do that, is -V/--verify-token-with, that accept as argument the path to the public key file.
 This is useful for example if you find one or more public keys on the server you are targeting,
 and you want to know which one can be used to verify the token.
-In order to verify the token you have also to specify the algorithm, even if this won't differ
-from the one specified in the jwt (if you provide a different alg, the signature will result
-invalid even with the right key).
 
 ```console
-jwtxpl <token> -a rs256 -V /path/to/key
+jwtxpl <token> -V /path/to/key
 ```

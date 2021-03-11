@@ -152,5 +152,5 @@ as argument the path to the jwks file. If the file contain the key that can veri
 the tool will display it in its JWK format.
 
   ```console
-  jwtxpl <token> -a rs512 -F /path/to/jwks
+  jwtxpl <token> -F /path/to/jwks
   ```

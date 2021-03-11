@@ -129,6 +129,19 @@ Or if we want the '0' to be a string and the '1' to be an integer:
 
 I know that it may confuse, but this way we can avoid all conflict situations.
 
+### Quiet Output
+- (New in version 1.2.1)
+
+By default, the output provides infos about tool version, data changed in the token, etc... It also provides
+proper warnings for common mistakes that may not generates errors, but can slow down the process.
+If you need a bare output (the final token only), you can specify it via the --quiet option. This is going
+to suppress information, warnings and colors, printing out only the crafted JWTs (yes, they could be more than
+one. Wait for next release), so that you can properly redirect stdout.
+
+  ```console
+  jwtxpl <token> -a hs384 -p isadmin:1 -k /path/to/key --quiet
+  ```
+
 ### None alg Attack
 
 The most basic attack you can run on a JWT is the None alg attack. This consists in changing the
